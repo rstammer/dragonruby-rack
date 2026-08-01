@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — unreleased
+## 0.1.0 — 2026-08-02
 
 Extracted from https://stammer.dev website, where it had been serving
 [Underwater](https://github.com/rstammer/underwater) inside of a classical Rails app.
