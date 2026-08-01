@@ -2,8 +2,8 @@
 
 ## 0.1.0 — unreleased
 
-Extracted from `stammer/lib/dragon_ruby_game.rb`, where it had been serving
-[Underwater](https://github.com/rstammer/underwater) on stammer.dev.
+Extracted from https://stammer.dev website, where it had been serving
+[Underwater](https://github.com/rstammer/underwater) inside of a classical Rails app.
 
 - `DragonRuby::Rack::Game` — mountable endpoint: cross-origin isolation headers
   on the document and every subresource, `<base>` injection so relative assets
