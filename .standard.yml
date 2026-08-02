@@ -1,0 +1,4 @@
+# Standard reads the floor from the gemspec, but the gemspec is only loaded
+# when it resolves — spell it out so a bare `standardrb` run outside bundler
+# lints against the same version the gem claims to support.
+ruby_version: 3.2

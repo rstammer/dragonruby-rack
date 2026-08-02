@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  spec:
+    name: spec (ruby ${{ matrix.ruby }}${{ matrix.rack && format(', rack {0}', matrix.rack) || '' }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      # Spelled out as include entries rather than a ruby axis plus an include:
+      # an include whose keys match an existing combination is merged into it
+      # instead of adding a job, so the floor entry below silently swallowed the
+      # plain 3.2 run. With include alone, every entry is its own job.
+      matrix:
+        include:
+          - ruby: "3.2"
+          - ruby: "3.3"
+          - ruby: "3.4"
+          # The floor of the range the gemspec claims, run once. 0.1.0 claimed a
+          # lower bound nothing had tested, and it was wrong twice over: the
+          # header case changed under it so the HTML rebase quietly stopped
+          # happening, and Rack::URLMap below 3.0.3 does not run on Ruby 3.2 at
+          # all. Both were found by running the floor rather than assuming it.
+          - ruby: "3.2"
+            rack: "3.0.3"
+
+    env:
+      RACK_VERSION: ${{ matrix.rack }}
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+
+      # The bundle installer shells out to unzip, and the suite builds its
+      # fixture zips with zip. Both are on ubuntu-latest; assert it rather than
+      # find out from a confusing failure three steps later.
+      - name: Check zip tooling is present
+        run: which zip unzip
+
+      - run: bundle exec rspec
+
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+
+      - run: bundle exec standardrb
+
+  build:
+    name: gem builds and loads
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+
+      # A gemspec whose files list misses something still builds; it fails when
+      # someone installs it. Install the built gem into a clean path and require
+      # it with no bundle around, which is how a user gets it.
+      #
+      # No --local: that forbids the network, and the point of installing into
+      # an empty directory is that the declared rack dependency has to be
+      # resolved and fetched like it would be for anyone else.
+      - name: Build, install and require the gem
+        run: |
+          gem build dragonruby-rack.gemspec
+          gem install --install-dir "$RUNNER_TEMP/gems" dragonruby-rack-*.gem
+          GEM_HOME="$RUNNER_TEMP/gems" GEM_PATH="$RUNNER_TEMP/gems" \
+            ruby -e 'gem "dragonruby-rack"; require "dragonruby-rack"; DragonRuby::Rack::Game; puts DragonRuby::Rack::VERSION'

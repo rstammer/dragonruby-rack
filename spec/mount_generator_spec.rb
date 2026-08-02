@@ -3,7 +3,10 @@ require "generators/dragonruby/mount/mount_generator"
 
 RSpec.describe DragonRuby::Generators::MountGenerator do
   around do |example|
-    Dir.mktmpdir { |dir| @dir = dir; example.run }
+    Dir.mktmpdir { |dir|
+      @dir = dir
+      example.run
+    }
   end
 
   attr_reader :dir
@@ -32,7 +35,7 @@ RSpec.describe DragonRuby::Generators::MountGenerator do
     generate("underwater")
 
     expect(File.read(routes_file)).to include(
-      %(mount DragonRuby::Rack::Game.new(Rails.root.join("games/underwater")) => "/underwater"),
+      %(mount DragonRuby::Rack::Game.new(Rails.root.join("games/underwater")) => "/underwater")
     )
   end
 
@@ -62,7 +65,7 @@ RSpec.describe DragonRuby::Generators::MountGenerator do
     generate("underwater", "--path=vendor/games/uw", "--at=/spiele/underwater")
 
     expect(File.read(routes_file)).to include(
-      %(mount DragonRuby::Rack::Game.new(Rails.root.join("vendor/games/uw")) => "/spiele/underwater"),
+      %(mount DragonRuby::Rack::Game.new(Rails.root.join("vendor/games/uw")) => "/spiele/underwater")
     )
   end
 

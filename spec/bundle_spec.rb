@@ -16,12 +16,15 @@ RSpec.describe DragonRuby::Rack::Bundle do
   end
 
   def full_export
-    { "index.html" => "<html><head></head></html>",
-      "gamedata/dragonruby-wasm.wasm" => "\0asm\1\0\0\0" }
+    {"index.html" => "<html><head></head></html>",
+     "gamedata/dragonruby-wasm.wasm" => "\0asm\1\0\0\0"}
   end
 
   around do |example|
-    Dir.mktmpdir { |dir| @dir = dir; example.run }
+    Dir.mktmpdir { |dir|
+      @dir = dir
+      example.run
+    }
   end
 
   attr_reader :dir

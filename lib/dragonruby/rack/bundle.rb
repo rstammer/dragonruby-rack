@@ -50,7 +50,7 @@ module DragonRuby
           end
 
           return if File.exist?(File.join(into, MARKER))
-          return if Dir.children(into).empty?
+          return if Dir.empty?(into)
 
           raise Error, <<~MESSAGE.strip
             #{into} is not empty and holds no #{MARKER}, so it does not look like
