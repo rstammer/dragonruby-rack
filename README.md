@@ -1,5 +1,7 @@
 # dragonruby-rack
 
+[![CI](https://github.com/rstammer/dragonruby-rack/actions/workflows/ci.yml/badge.svg)](https://github.com/rstammer/dragonruby-rack/actions/workflows/ci.yml)
+
 Serve a [DragonRuby GTK](https://dragonruby.org) HTML5 export from a Rack or
 Rails app, on your own domain, without an iframe and without itch.io.
 
@@ -100,7 +102,15 @@ on the web correctly.
 
 ```sh
 bundle install
-bundle exec rspec
+bundle exec rake          # spec + rubocop
+```
+
+CI runs the suite on Ruby 3.2, 3.3 and 3.4, and once more pinned to the oldest
+Rack the gemspec claims to support — 0.1.0 shipped a lower bound nothing had
+ever run against, and it was wrong. To reproduce that run locally:
+
+```sh
+RACK_VERSION=3.0.3 bundle install && RACK_VERSION=3.0.3 bundle exec rspec
 ```
 
 ## Licence
