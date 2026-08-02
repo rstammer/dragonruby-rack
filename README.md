@@ -3,6 +3,9 @@
 Serve a [DragonRuby GTK](https://dragonruby.org) HTML5 export from a Rack or
 Rails app, on your own domain, without an iframe and without itch.io.
 
+Needs **Ruby 3.2+** and **Rack 3** (Rails 7.1 and up). Rails is optional — see
+[Without Rails](#without-rails).
+
 ```ruby
 # Gemfile
 gem "dragonruby-rack"
