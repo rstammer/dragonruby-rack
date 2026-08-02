@@ -5,7 +5,7 @@ gemspec
 gem "rake", "~> 13.0"
 gem "rspec", "~> 3.13"
 gem "rack-test", "~> 2.1"
-gem "rubocop-rails-omakase", require: false
+gem "standard", require: false
 
 # CI pins this to the floor of the range the gemspec claims, so the lower bound
 # is something the suite has actually run against. 0.1.0 shipped a bound that

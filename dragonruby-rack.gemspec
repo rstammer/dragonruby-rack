@@ -3,8 +3,8 @@ require_relative "lib/dragonruby/rack/version"
 Gem::Specification.new do |spec|
   spec.name = "dragonruby-rack"
   spec.version = DragonRuby::Rack::VERSION
-  spec.authors = [ "Robin Stammer" ]
-  spec.email = [ "robin.stammer@posteo.de" ]
+  spec.authors = ["Robin Stammer"]
+  spec.email = ["robin.stammer@posteo.de"]
 
   spec.summary = "Serve a DragonRuby GTK HTML5 export from a Rack or Rails app"
   spec.description = <<~TEXT.strip
@@ -28,9 +28,9 @@ Gem::Specification.new do |spec|
     "lib/**/*.rake",
     "README.md",
     "CHANGELOG.md",
-    "LICENSE.txt",
+    "LICENSE.txt"
   ]
-  spec.require_paths = [ "lib" ]
+  spec.require_paths = ["lib"]
 
   # Rack 3 only, and the reason is the header hash. Rack 3 requires response
   # header keys to be lowercase; Rack 2 left the case to whoever wrote them, and

@@ -2,7 +2,7 @@ require "dragonruby/rack/bundle"
 
 namespace :dragonruby do
   desc "Install a published HTML5 export: rake dragonruby:install[path/to/game-html5.zip,underwater]"
-  task :install, [ :zip, :name ] => :environment do |_task, args|
+  task :install, [:zip, :name] => :environment do |_task, args|
     zip = args[:zip] or abort "usage: rake dragonruby:install[path/to/game-html5.zip,name]"
     name = args[:name] or abort "usage: rake dragonruby:install[path/to/game-html5.zip,name]"
 

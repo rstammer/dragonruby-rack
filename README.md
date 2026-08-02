@@ -102,7 +102,7 @@ on the web correctly.
 
 ```sh
 bundle install
-bundle exec rake          # spec + rubocop
+bundle exec rake          # spec + standardrb
 ```
 
 CI runs the suite on Ruby 3.2, 3.3 and 3.4, and once more pinned to the oldest

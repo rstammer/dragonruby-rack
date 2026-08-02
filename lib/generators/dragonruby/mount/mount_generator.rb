@@ -15,12 +15,12 @@ module DragonRuby
       namespace "dragonruby:mount"
 
       argument :name, type: :string,
-               desc: "Name of the game — becomes both the directory and the URL path"
+        desc: "Name of the game — becomes both the directory and the URL path"
 
       class_option :path, type: :string, default: nil,
-                   desc: "Directory holding the bundle (default: <games_root>/<name>)"
+        desc: "Directory holding the bundle (default: <games_root>/<name>)"
       class_option :at, type: :string, default: nil,
-                   desc: "URL path to mount at (default: /<name>)"
+        desc: "URL path to mount at (default: /<name>)"
 
       def create_bundle_directory
         empty_directory bundle_path
@@ -40,7 +40,7 @@ module DragonRuby
         end
 
         inject_into_file "config/routes.rb", comment + mount_line + "\n",
-                         after: /Rails\.application\.routes\.draw do\n/
+          after: /Rails\.application\.routes\.draw do\n/
       end
 
       def tell_them_what_is_missing
@@ -57,7 +57,7 @@ module DragonRuby
 
       def games_root
         ::Rails.application.config.dragonruby.games_root
-      rescue StandardError
+      rescue
         "games"
       end
 
@@ -71,10 +71,10 @@ module DragonRuby
 
       def comment
         <<~RUBY
-            # #{name} — a DragonRuby HTML5 export, served cross-origin isolated so its
-            # WASM runtime can use SharedArrayBuffer. The bundle lives outside public/
-            # on purpose: Rails' static file server runs before the router and would
-            # serve it without those headers. Link to it as #{url_path}/
+          # #{name} — a DragonRuby HTML5 export, served cross-origin isolated so its
+          # WASM runtime can use SharedArrayBuffer. The bundle lives outside public/
+          # on purpose: Rails' static file server runs before the router and would
+          # serve it without those headers. Link to it as #{url_path}/
         RUBY
       end
     end

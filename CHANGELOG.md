@@ -20,8 +20,10 @@ with the third argument Ruby 3.2 removed, and URLMap is what backs both
 - Added CI (GitHub Actions): the suite on Ruby 3.2/3.3/3.4, plus a run pinned to
   the oldest Rack the gemspec claims, so the lower bound is tested and not
   guessed. Separate jobs lint, and build-install-require the packaged gem.
-- Added RuboCop (`rubocop-rails-omakase`); the existing code was reformatted to
-  it. No behaviour changed.
+- Added [Standard](https://github.com/standardrb/standard); the existing code was
+  reformatted to it. No behaviour changed. `standardrb --fix` also rewrote
+  `Dir.children(dir).empty?` to `Dir.empty?(dir)` and dropped the redundant
+  class from a bare `rescue StandardError`, both of which mean the same thing.
 - `required_ruby_version` is now `>= 3.2`. It said 3.1, but the development
   dependencies have needed 3.2 since they were written.
 

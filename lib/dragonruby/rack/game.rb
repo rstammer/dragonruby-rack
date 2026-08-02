@@ -28,7 +28,7 @@ module DragonRuby
         "cross-origin-embedder-policy" => "require-corp"
       }.freeze
 
-      NOT_FOUND = ->(_env) { [ 404, { "content-type" => "text/plain" }, [ "Not found" ] ] }
+      NOT_FOUND = ->(_env) { [404, {"content-type" => "text/plain"}, ["Not found"]] }
 
       attr_reader :root
 
@@ -41,8 +41,8 @@ module DragonRuby
         @static = ::Rack::Static.new(
           NOT_FOUND,
           root: @root,
-          urls: [ "" ],   # serve every path under this mount from the bundle
-          index: index, # directory requests ("/") resolve to index.html
+          urls: [""],   # serve every path under this mount from the bundle
+          index: index # directory requests ("/") resolve to index.html
         )
       end
 
@@ -51,7 +51,7 @@ module DragonRuby
         status, headers, body = @static.call(env)
         ISOLATION_HEADERS.each { |key, value| headers[key] = value }
         body = rebase_html(body, headers, env) if html?(headers)
-        [ status, headers, body ]
+        [status, headers, body]
       end
 
       private
@@ -82,12 +82,12 @@ module DragonRuby
         html = +""
         body.each { |chunk| html << chunk }
         body.close if body.respond_to?(:close)
-        return [ html ] if html.empty? # HEAD carries no body — leave headers as-is
+        return [html] if html.empty? # HEAD carries no body — leave headers as-is
 
-        base = "#{env['SCRIPT_NAME']}/"
+        base = "#{env["SCRIPT_NAME"]}/"
         html = html.sub(/<head>/i, %(<head><base href="#{base}">))
         headers["content-length"] = html.bytesize.to_s
-        [ html ]
+        [html]
       end
     end
   end

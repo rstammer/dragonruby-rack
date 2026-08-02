@@ -5,7 +5,7 @@ RSpec.describe DragonRuby::Rack::Game do
   # below therefore carries SCRIPT_NAME, because half the things that can go
   # wrong here only go wrong under a mount.
   def mounted(path, env = {})
-    get path, {}, { "SCRIPT_NAME" => "/underwater" }.merge(env)
+    get path, {}, {"SCRIPT_NAME" => "/underwater"}.merge(env)
   end
 
   describe "cross-origin isolation" do
@@ -82,7 +82,7 @@ RSpec.describe DragonRuby::Rack::Game do
       # working under Rails, which normalizes the path first.
       status, _headers, _body = app.call(
         ::Rack::MockRequest.env_for("http://example.org/underwater",
-                                    "SCRIPT_NAME" => "/underwater", "PATH_INFO" => ""),
+          "SCRIPT_NAME" => "/underwater", "PATH_INFO" => "")
       )
 
       expect(status).to eq(200)
@@ -126,8 +126,8 @@ RSpec.describe DragonRuby::Rack::Game do
     it "does not climb out of the bundle" do
       status, _headers, body = app.call(
         ::Rack::MockRequest.env_for("http://example.org/underwater/x",
-                                    "SCRIPT_NAME" => "/underwater",
-                                    "PATH_INFO" => "/../outside.txt"),
+          "SCRIPT_NAME" => "/underwater",
+          "PATH_INFO" => "/../outside.txt")
       )
       served = +""
       body.each { |chunk| served << chunk }
